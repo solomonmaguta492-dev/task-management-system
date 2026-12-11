@@ -1,5 +1,5 @@
 # Import functions from task_manager.task_utils package
-None
+from task_manager.task_utils import add_task, mark_task_as_complete, view_pending_tasks, calculate_progress
 
 # Define the main function
 def main():
@@ -13,10 +13,22 @@ def main():
         choice = input("Enter your choice (1-5): ")
 
         if choice == "1":
-            None
-        None
-        None
-        None
+            title = input("Title:")
+            description = input("Description:")
+            due_date = input("Due date (YYYY-MM-DD): ")
+            add_task(title, description, due_date)
+
+        elif choice == "2":
+            number = input("Task number: ")
+            if number.isdigit():
+                mark_task_as_complete(int(number) - 1)
+            else:
+                print("Please enter a number.") 
+
+        elif choice == "3":
+            view_pending_tasks()
+        elif choice == "4":
+            print(f"Progress: {calculate_progress():.1f}%")
         elif choice == "5":
             print("Exiting the program...")
             break

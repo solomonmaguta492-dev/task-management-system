@@ -34,6 +34,11 @@ def view_pending_tasks(tasks=tasks):
     for i, task in enumerate(tasks):
         if not task["completed"]:
             print(f"{i + 1}. {task['title']} - due {task['due_date']}")
+            pending = [task for task in tasks if not task["completed"]]
+        if not pending:
+           print("No pending tasks.")
+           return
+    
 
 # Implement calculate_progress function
 def calculate_progress(tasks=tasks):
